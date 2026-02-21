@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaya Abadi Premium Calculator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#141E30,#243B55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.app {
+    width: 380px;
+    height: 720px;
+    border-radius: 30px;
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    padding: 20px;
+    overflow-y: auto;
+    color: white;
+}
+
+.header {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(15px);
+}
+
+.card h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(45deg,#00c6ff,#0072ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.result {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Calculator General */
+.display {
+    background: rgba(0,0,0,0.4);
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 22px;
+    text-align: right;
+    margin-bottom: 10px;
+    min-height: 50px;
+}
+
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.calc-buttons button {
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.15);
+}
+
+.calc-buttons button.operator {
+    background: linear-gradient(45deg,#ff512f,#dd2476);
+}
+
+.calc-buttons button.equal {
+    background: linear-gradient(45deg,#00b09b,#96c93d);
+    grid-column: span 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+    <div class="header">JAYA ABADI</div>
+
+    <!-- Kalkulator Umum Premium -->
+    <div class="card">
+        <h3>Kalkulator Umum</h3>
+        <div class="display" id="display">0</div>
+        <div class="calc-buttons">
+            <button onclick="clearDisplay()">C</button>
+            <button onclick="deleteLast()">⌫</button>
+            <button onclick="append('%')">%</button>
+            <button class="operator" onclick="append('/')">÷</button>
+
+            <button onclick="append('7')">7</button>
+            <button onclick="append('8')">8</button>
+            <button onclick="append('9')">9</button>
+            <button class="operator" onclick="append('*')">×</button>
+
+            <button onclick="append('4')">4</button>
+            <button onclick="append('5')">5</button>
+            <button onclick="append('6')">6</button>
+            <button class="operator" onclick="append('-')">−</button>
+
+            <button onclick="append('1')">1</button>
+            <button onclick="append('2')">2</button>
+            <button onclick="append('3')">3</button>
+            <button class="operator" onclick="append('+')">+</button>
+
+            <button onclick="append('0')">0</button>
+            <button onclick="append('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <!-- Lingkaran -->
+    <div class="card">
+        <h3>Keliling Lingkaran</h3>
+        <input type="number" id="diameter" placeholder="Masukkan diameter">
+        <button onclick="hitungLingkaran()">Hitung</button>
+        <div class="result" id="lingkaranResult"></div>
+    </div>
+
+    <!-- Pythagoras -->
+    <div class="card">
+        <h3>Pythagoras</h3>
+        <input type="number" id="a" placeholder="Sisi A">
+        <input type="number" id="b" placeholder="Sisi B">
+        <button onclick="hitungPythagoras()">Hitung C</button>
+        <div class="result" id="pythagorasResult"></div>
+    </div>
+
+    <!-- Elevator -->
+    <div class="card">
+        <h3>Kapasitas Elevator Beras</h3>
+        <input type="number" id="volumeBucket" placeholder="Volume bucket (m³)">
+        <input type="number" id="bucketPerMenit" placeholder="Bucket per menit">
+        <button onclick="hitungElevator()">Hitung</button>
+        <div class="result" id="elevatorResult"></div>
+    </div>
+
+    <!-- RPM -->
+    <div class="card">
+        <h3>RPM Puli</h3>
+        <input type="number" id="rpmMotor" placeholder="RPM Motor">
+        <input type="number" id="diameterMotor" placeholder="Diameter Motor">
+        <input type="number" id="diameterOutput" placeholder="Diameter Output">
+        <button onclick="hitungRPM()">Hitung</button>
+        <div class="result" id="rpmResult"></div>
+    </div>
+
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function append(value){
+    if(display.innerText === "0") display.innerText = value;
+    else display.innerText += value;
+}
+
+function clearDisplay(){
+    display.innerText = "0";
+}
+
+function deleteLast(){
+    display.innerText = display.innerText.slice(0,-1) || "0";
+}
+
+function calculate(){
+    try{
+        display.innerText = Function("return " + display.innerText)();
+    }catch{
+        display.innerText = "Error";
+    }
+}
+
+function hitungLingkaran(){
+    let d = parseFloat(document.getElementById("diameter").value);
+    let hasil = Math.PI * d;
+    document.getElementById("lingkaranResult").innerText =
+        "Keliling: " + hasil.toFixed(2);
+}
+
+function hitungPythagoras(){
+    let a = parseFloat(document.getElementById("a").value);
+    let b = parseFloat(document.getElementById("b").value);
+    let c = Math.sqrt(a*a + b*b);
+    document.getElementById("pythagorasResult").innerText =
+        "Sisi C: " + c.toFixed(2);
+}
+
+function hitungElevator(){
+    let volume = parseFloat(document.getElementById("volumeBucket").value);
+    let bucket = parseFloat(document.getElementById("bucketPerMenit").value);
+    let densitas = 0.75;
+    let kapasitas = volume * bucket * 60 * densitas;
+    document.getElementById("elevatorResult").innerText =
+        "Kapasitas: " + kapasitas.toFixed(2) + " Ton/Jam";
+}
+
+function hitungRPM(){
+    let rpmMotor = parseFloat(document.getElementById("rpmMotor").value);
+    let dMotor = parseFloat(document.getElementById("diameterMotor").value);
+    let dOutput = parseFloat(document.getElementById("diameterOutput").value);
+    let rpmOutput = (rpmMotor * dMotor) / dOutput;
+    document.getElementById("rpmResult").innerText =
+        "RPM Output: " + rpmOutput.toFixed(2);
+}
+</script>
+
+</body>
+</html>
